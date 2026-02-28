@@ -1,75 +1,160 @@
-const outputDiv = document.getElementById("output");
+function getOutputDiv() {
+    return document.getElementById("output");
+}
 
 function clearOutput() {
-    outputDiv.innerHTML = "";
+    getOutputDiv().innerHTML = "";
 }
 
+function getNumber() {
+    return parseInt(document.getElementById("numberInput").value);
+}
+
+function getArray() {
+    let input = document.getElementById("arrayInput").value;
+    return input.split(",").map(item => item.trim());
+}
+
+function getTableSize() {
+    return parseInt(document.getElementById("tableSize").value);
+}
+
+// For Loop
 function forLoop() {
     clearOutput();
-    for (let i = 1; i <= 5; i++) {
-        outputDiv.innerHTML += "For Loop Count: " + i + "<br>";
+    let n = getNumber();
+
+    if (isNaN(n)) {
+        getOutputDiv().innerHTML = "Please enter a valid number.";
+        return;
+    }
+
+    for (let i = 1; i <= n; i++) {
+        getOutputDiv().innerHTML += "For Loop: " + i + "<br>";
     }
 }
 
+// While Loop
 function whileLoop() {
     clearOutput();
+    let n = getNumber();
+
+    if (isNaN(n)) {
+        getOutputDiv().innerHTML = "Please enter a valid number.";
+        return;
+    }
+
     let i = 1;
-    while (i <= 5) {
-        outputDiv.innerHTML += "While Loop Count: " + i + "<br>";
+    while (i <= n) {
+        getOutputDiv().innerHTML += "While Loop: " + i + "<br>";
         i++;
     }
 }
 
+// Do While Loop
 function doWhileLoop() {
     clearOutput();
+    let n = getNumber();
+
+    if (isNaN(n)) {
+        getOutputDiv().innerHTML = "Please enter a valid number.";
+        return;
+    }
+
     let i = 1;
     do {
-        outputDiv.innerHTML += "Do While Count: " + i + "<br>";
+        getOutputDiv().innerHTML += "Do While Loop: " + i + "<br>";
         i++;
-    } while (i <= 5);
+    } while (i <= n);
 }
 
+// For...of Loop
 function forOfLoop() {
     clearOutput();
-    let fruits = ["Apple", "Banana", "Mango"];
-    for (let fruit of fruits) {
-        outputDiv.innerHTML += "Fruit: " + fruit + "<br>";
+    let arr = getArray();
+
+    if (!arr[0]) {
+        getOutputDiv().innerHTML = "Please enter array values.";
+        return;
+    }
+
+    for (let item of arr) {
+        getOutputDiv().innerHTML += "Item: " + item + "<br>";
     }
 }
 
+// For...in Loop
 function forInLoop() {
     clearOutput();
-    let person = {name: "John", age: 25, city: "New York"};
-    for (let key in person) {
-        outputDiv.innerHTML += key + ": " + person[key] + "<br>";
+    let arr = getArray();
+
+    if (!arr[0]) {
+        getOutputDiv().innerHTML = "Please enter array values.";
+        return;
+    }
+
+    let obj = {};
+    arr.forEach((value, index) => {
+        obj["key" + (index + 1)] = value;
+    });
+
+    for (let key in obj) {
+        getOutputDiv().innerHTML += key + " : " + obj[key] + "<br>";
     }
 }
 
+// Break Example
 function breakExample() {
     clearOutput();
-    for (let i = 1; i <= 10; i++) {
-        if (i === 6) {
+    let n = getNumber();
+
+    if (isNaN(n)) {
+        getOutputDiv().innerHTML = "Please enter a valid number.";
+        return;
+    }
+
+    for (let i = 1; i <= n; i++) {
+        if (i === 5) {
+            getOutputDiv().innerHTML += "Loop stopped at 5 (Break executed)<br>";
             break;
         }
-        outputDiv.innerHTML += "Break Example Count: " + i + "<br>";
+        getOutputDiv().innerHTML += i + "<br>";
     }
 }
 
+// Continue Example
 function continueExample() {
     clearOutput();
-    for (let i = 1; i <= 10; i++) {
+    let n = getNumber();
+
+    if (isNaN(n)) {
+        getOutputDiv().innerHTML = "Please enter a valid number.";
+        return;
+    }
+
+    for (let i = 1; i <= n; i++) {
         if (i === 5) {
+            getOutputDiv().innerHTML += "Skipped 5 (Continue executed)<br>";
             continue;
         }
-        outputDiv.innerHTML += "Continue Example Count: " + i + "<br>";
+        getOutputDiv().innerHTML += i + "<br>";
     }
 }
 
+// Nested Loop
 function nestedLoop() {
     clearOutput();
-    for (let i = 1; i <= 3; i++) {
-        for (let j = 1; j <= 3; j++) {
-            outputDiv.innerHTML += `i=${i}, j=${j} <br>`;
+    let size = getTableSize();
+
+    if (isNaN(size)) {
+        getOutputDiv().innerHTML = "Enter valid table size.";
+        return;
+    }
+
+    for (let i = 1; i <= size; i++) {
+        for (let j = 1; j <= size; j++) {
+            getOutputDiv().innerHTML += i + " x " + j + " = " + (i * j) + "<br>";
         }
+        getOutputDiv().innerHTML += "<hr>";
     }
 }

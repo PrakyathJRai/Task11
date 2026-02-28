@@ -1,5 +1,5 @@
 body {
-    background: linear-gradient(to right, #e3f2fd, #ffffff);
+    background: linear-gradient(to right, #eef2f3, #ffffff);
 }
 
 h1 {
@@ -7,23 +7,31 @@ h1 {
     color: #0d6efd;
 }
 
+/* Output Box Styling */
 .output-box {
     background-color: #ffffff;
     border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    min-height: 150px;
+    min-height: 180px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     transition: all 0.3s ease;
+    padding: 15px;
 }
 
+/* Output Text Styling */
 #output {
-    margin-top: 10px;
     font-family: monospace;
     font-size: 16px;
+    margin-top: 10px;
 }
 
-/* Extra responsiveness */
+/* Extra Responsiveness */
 @media (max-width: 576px) {
     h1 {
         font-size: 20px;
+    }
+
+    .output-box {
+        min-height: 150px;
+        padding: 10px;
     }
 }
